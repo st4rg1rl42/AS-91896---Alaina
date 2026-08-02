@@ -71,7 +71,7 @@ menu_bar = tk.Menu(
     window,
     bg="#6C4AB6",
     fg="white",
-    activebackground="#9D8DF1",
+    activebackground="#FFFFF",
     activeforeground="white")
 
 file_menu = tk.Menu(
