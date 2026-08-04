@@ -40,7 +40,7 @@ TEXT_FONT = ("Segoe UI", 12)
 def get_started(): # Runs when the Get Started button is clicked
     messagebox.showinfo(
         "Alaina",
-        "Welcome!"
+        "hi!"
     )
 
 
