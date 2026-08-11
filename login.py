@@ -41,7 +41,7 @@ signup_frame.pack(
 # Application title
 title_label = ctk.CTkLabel(
     signup_frame,
-    text="Alaina 💜",
+    text="Alaina 🩷",
     font=("Arial", 32, "bold"),
     text_color=purple
 )
@@ -67,7 +67,7 @@ subtitle_label.pack(
 # username input
 username_entry = ctk.CTkEntry(
     signup_frame,
-    width=300,
+    width=230,
     height=40,
     placeholder_text="Username"
 )
@@ -80,7 +80,7 @@ username_entry.pack(
 # Password input
 password_entry = ctk.CTkEntry(
     signup_frame,
-    width=300,
+    width=230,
     height=40,
     placeholder_text="Password",
     show="*"
@@ -139,7 +139,7 @@ def create_account():
 create_button = ctk.CTkButton(
     signup_frame,
     text="Create Account",
-    width=300,
+    width=230,
     height=45,
     corner_radius=12,
     fg_color=purple,
@@ -148,7 +148,7 @@ create_button = ctk.CTkButton(
 )
 
 create_button.pack(
-    pady=15
+    pady=10
 )
 
 
