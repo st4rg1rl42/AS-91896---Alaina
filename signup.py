@@ -20,6 +20,7 @@ ctk.set_appearance_mode("light")
 window = ctk.CTk()
 window.title("Alaina")
 window.geometry("900x600")
+window.minsize(500, 600)
 window.configure(fg_color=bg)
 
 # -------------------- Load Icons --------------------
