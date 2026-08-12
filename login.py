@@ -202,7 +202,7 @@ password_entry = ctk.CTkEntry(
     placeholder_text="Password",
     placeholder_text_color="#A9A0B8",
     show="*",
-    font=main_font
+    font=("Segoe UI", 13)
 )
 
 password_entry.pack(side="left")
