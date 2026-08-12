@@ -276,5 +276,4 @@ signup_link.pack(side="left")
 
 
 # -------------------- Start Program --------------------
-
 window.mainloop()
