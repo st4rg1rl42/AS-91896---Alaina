@@ -1,5 +1,6 @@
 import customtkinter as ctk
 from PIL import Image
+import re
 
 # -------------------- Colour Constants --------------------
 
@@ -43,6 +44,20 @@ eye_off_icon = ctk.CTkImage(
 
 # -------------------- Functions --------------------
 
+def valid_email(email):
+    """Check whether the email has a valid format."""
+
+    pattern = r"^[^@\s]+@[^@\s]+\.[^@\s]+$"
+    return re.match(pattern, email) is not None
+
+
+def open_login():
+    """Open the login page."""
+
+    window.destroy()
+
+    import login
+
 def toggle_password():
     """Show or hide the password."""
 
@@ -66,7 +81,7 @@ def toggle_confirm_password():
 
 
 def signup():
-    """Check that all sign-up fields have been entered."""
+    """Check that all sign-up fields are valid."""
 
     username = username_entry.get().strip()
     email = email_entry.get().strip()
@@ -76,6 +91,12 @@ def signup():
     if not username or not email or not password or not confirm_password:
         message_label.configure(
             text="Please fill in all fields.",
+            text_color=red
+        )
+
+    elif not valid_email(email):
+        message_label.configure(
+            text="Please enter a valid email address.",
             text_color=red
         )
 
@@ -348,6 +369,7 @@ login_text = ctk.CTkLabel(
 
 login_text.pack(side="left")
 
+
 login_link = ctk.CTkLabel(
     login_frame,
     text=" Log in",
@@ -357,6 +379,19 @@ login_link = ctk.CTkLabel(
 )
 
 login_link.pack(side="left")
+
+
+def login_hover(event):
+    login_link.configure(font=("Arial", 12, "bold", "underline"))
+
+
+def login_leave(event):
+    login_link.configure(font=("Arial", 12, "bold"))
+
+
+login_link.bind("<Enter>", login_hover)
+login_link.bind("<Leave>", login_leave)
+login_link.bind("<Button-1>", lambda event: open_login())
 
 
 # -------------------- Start Program --------------------

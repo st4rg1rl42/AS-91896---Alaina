@@ -45,6 +45,13 @@ eye_off_icon = ctk.CTkImage(
 
 # -------------------- Functions --------------------
 
+def open_signup():
+    """Open the sign-up page."""
+
+    window.destroy()
+
+    import signup
+
 def toggle_password():
     """Show or hide the password entered by the user."""
 
@@ -244,8 +251,6 @@ login_button = ctk.CTkButton(
 login_button.pack(pady=7)
 
 
-# -------------------- Sign Up Button --------------------
-
 # -------------------- Sign Up Link --------------------
 
 signup_frame = ctk.CTkFrame(
@@ -264,6 +269,7 @@ signup_text = ctk.CTkLabel(
 
 signup_text.pack(side="left")
 
+
 signup_link = ctk.CTkLabel(
     signup_frame,
     text=" Sign up",
@@ -273,6 +279,19 @@ signup_link = ctk.CTkLabel(
 )
 
 signup_link.pack(side="left")
+
+
+def signup_hover(event):
+    signup_link.configure(font=("Arial", 12, "bold", "underline"))
+
+
+def signup_leave(event):
+    signup_link.configure(font=("Arial", 12, "bold"))
+
+
+signup_link.bind("<Enter>", signup_hover)
+signup_link.bind("<Leave>", signup_leave)
+signup_link.bind("<Button-1>", lambda event: open_signup())
 
 
 # -------------------- Start Program --------------------
