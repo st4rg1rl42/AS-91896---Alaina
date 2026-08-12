@@ -2,13 +2,15 @@ import customtkinter as ctk
 from PIL import Image
 import re
 
-# -------------------- Colour Constants --------------------
+# -------------------- Colours --------------------
 
 purple = "#6C4AB6"
 light_purple = "#9D8DF1"
-bg = "#F7F3FF"
+bg = "#D6C3FC"
 dark_purple = "#33244A"
-white = "#FFFFFF"
+fg = "#EAE0FD"
+input_bg = "#FBF9FF"
+border_purple = "#B9A8E8"
 red = "#D9534F"
 
 # -------------------- Window Setup --------------------
@@ -63,10 +65,10 @@ def toggle_password():
 
     if password_entry.cget("show") == "*":
         password_entry.configure(show="")
-        password_eye_button.configure(image=eye_off_icon)
+        password_eye_button.configure(image=eye_icon)
     else:
         password_entry.configure(show="*")
-        password_eye_button.configure(image=eye_icon)
+        password_eye_button.configure(image=eye_off_icon)
 
 
 def toggle_confirm_password():
@@ -74,10 +76,11 @@ def toggle_confirm_password():
 
     if confirm_password_entry.cget("show") == "*":
         confirm_password_entry.configure(show="")
-        confirm_eye_button.configure(image=eye_off_icon)
+        confirm_eye_button.configure(image=eye_icon)
     else:
         confirm_password_entry.configure(show="*")
-        confirm_eye_button.configure(image=eye_icon)
+        confirm_eye_button.configure(image=eye_off_icon)
+
 
 
 def signup():
@@ -117,10 +120,12 @@ def signup():
 
 signup_card = ctk.CTkFrame(
     window,
-    width=420,
+    width=430,
     height=520,
-    corner_radius=30,
-    fg_color=white
+    corner_radius=32,
+    fg_color=fg,
+    border_width=1,
+    border_color="#EEE8FA"
 )
 
 signup_card.place(
@@ -136,30 +141,33 @@ signup_card.pack_propagate(False)
 title_label = ctk.CTkLabel(
     signup_card,
     text="Create Account 💜",
-    font=("Arial", 30, "bold"),
+    font=("Segoe UI", 32, "bold"),
     text_color=purple
 )
 
-title_label.pack(pady=(35, 5))
+title_label.pack(pady=(30, 0))
+
+# -------------------- Subtitle --------------------
 
 subtitle_label = ctk.CTkLabel(
     signup_card,
-    text="Sign up to create your profile",
-    font=("Arial", 14),
+    text="Create your account to get started!",
+    font=("Segoe UI", 14, "bold"),
     text_color=dark_purple
 )
 
-subtitle_label.pack(pady=(0, 18))
-
+subtitle_label.pack(pady=(0, 20))
 
 # -------------------- Username --------------------
 
 username_frame = ctk.CTkFrame(
     signup_card,
-    width=300,
-    height=45,
-    corner_radius=22,
-    fg_color="#F3EEFF"
+    width=340,
+    height=52,
+    corner_radius=14,
+    fg_color="#FBF9FF",
+    border_width=2,
+    border_color="#B9A8E8"
 )
 
 username_frame.pack(pady=5)
@@ -168,33 +176,39 @@ username_frame.pack_propagate(False)
 username_icon = ctk.CTkLabel(
     username_frame,
     text="",
-    image=user_icon
+    image=user_icon,
+    fg_color="transparent"
 )
 
-username_icon.pack(side="left", padx=(15, 5))
+username_icon.pack(
+    side="left",
+    padx=(16, 7)
+)
 
 username_entry = ctk.CTkEntry(
     username_frame,
-    width=245,
-    height=40,
+    width=285,
+    height=44,
     border_width=0,
     fg_color="transparent",
     text_color=dark_purple,
     placeholder_text="Username",
-    placeholder_text_color="#A9A0B8"
+    placeholder_text_color="#A9A0B8",
+    font=("Segoe UI", 13)
 )
 
 username_entry.pack(side="left")
-
 
 # -------------------- Email --------------------
 
 email_frame = ctk.CTkFrame(
     signup_card,
-    width=300,
-    height=45,
-    corner_radius=22,
-    fg_color="#F3EEFF"
+    width=340,
+    height=52,
+    corner_radius=14,
+    fg_color="#FBF9FF",
+    border_width=2,
+    border_color="#B9A8E8"
 )
 
 email_frame.pack(pady=5)
@@ -203,34 +217,40 @@ email_frame.pack_propagate(False)
 email_icon = ctk.CTkLabel(
     email_frame,
     text="✉",
-    font=("Arial", 20),
-    text_color=purple
+    font=("Segoe UI", 19),
+    text_color=purple,
+    fg_color="transparent"
 )
 
-email_icon.pack(side="left", padx=(15, 5))
+email_icon.pack(
+    side="left",
+    padx=(16, 7)
+)
 
 email_entry = ctk.CTkEntry(
     email_frame,
-    width=245,
-    height=40,
+    width=285,
+    height=44,
     border_width=0,
     fg_color="transparent",
     text_color=dark_purple,
     placeholder_text="Email",
-    placeholder_text_color="#A9A0B8"
+    placeholder_text_color="#A9A0B8",
+    font=("Segoe UI", 13)
 )
 
 email_entry.pack(side="left")
-
 
 # -------------------- Password --------------------
 
 password_frame = ctk.CTkFrame(
     signup_card,
-    width=300,
-    height=45,
-    corner_radius=22,
-    fg_color="#F3EEFF"
+    width=340,
+    height=52,
+    corner_radius=14,
+    fg_color="#FBF9FF",
+    border_width=2,
+    border_color="#B9A8E8"
 )
 
 password_frame.pack(pady=5)
@@ -239,21 +259,26 @@ password_frame.pack_propagate(False)
 password_icon = ctk.CTkLabel(
     password_frame,
     text="",
-    image=lock_icon
+    image=lock_icon,
+    fg_color="transparent"
 )
 
-password_icon.pack(side="left", padx=(15, 5))
+password_icon.pack(
+    side="left",
+    padx=(16, 7)
+)
 
 password_entry = ctk.CTkEntry(
     password_frame,
-    width=200,
-    height=40,
+    width=235,
+    height=44,
     border_width=0,
     fg_color="transparent",
     text_color=dark_purple,
     placeholder_text="Password",
     placeholder_text_color="#A9A0B8",
-    show="*"
+    show="*",
+    font=("Segoe UI", 13)
 )
 
 password_entry.pack(side="left")
@@ -261,25 +286,29 @@ password_entry.pack(side="left")
 password_eye_button = ctk.CTkButton(
     password_frame,
     text="",
-    image=eye_icon,
+    image=eye_off_icon,
     width=35,
     height=35,
     fg_color="transparent",
-    hover_color="#E8DFFF",
+    hover_color="#EDE6FF",
     command=toggle_password
 )
 
-password_eye_button.pack(side="right", padx=5)
-
+password_eye_button.pack(
+    side="right",
+    padx=10
+)
 
 # -------------------- Confirm Password --------------------
 
 confirm_password_frame = ctk.CTkFrame(
     signup_card,
-    width=300,
-    height=45,
-    corner_radius=22,
-    fg_color="#F3EEFF"
+    width=340,
+    height=52,
+    corner_radius=14,
+    fg_color="#FBF9FF",
+    border_width=2,
+    border_color="#B9A8E8"
 )
 
 confirm_password_frame.pack(pady=5)
@@ -288,21 +317,26 @@ confirm_password_frame.pack_propagate(False)
 confirm_password_icon = ctk.CTkLabel(
     confirm_password_frame,
     text="",
-    image=lock_icon
+    image=lock_icon,
+    fg_color="transparent"
 )
 
-confirm_password_icon.pack(side="left", padx=(15, 5))
+confirm_password_icon.pack(
+    side="left",
+    padx=(16, 7)
+)
 
 confirm_password_entry = ctk.CTkEntry(
     confirm_password_frame,
-    width=200,
-    height=40,
+    width=235,
+    height=44,
     border_width=0,
     fg_color="transparent",
     text_color=dark_purple,
     placeholder_text="Confirm Password",
     placeholder_text_color="#A9A0B8",
-    show="*"
+    show="*",
+    font=("Segoe UI", 13)
 )
 
 confirm_password_entry.pack(side="left")
@@ -310,46 +344,46 @@ confirm_password_entry.pack(side="left")
 confirm_eye_button = ctk.CTkButton(
     confirm_password_frame,
     text="",
-    image=eye_icon,
+    image=eye_off_icon,
     width=35,
     height=35,
     fg_color="transparent",
-    hover_color="#E8DFFF",
+    hover_color="#EDE6FF",
     command=toggle_confirm_password
 )
 
-confirm_eye_button.pack(side="right", padx=5)
-
+confirm_eye_button.pack(
+    side="right",
+    padx=10
+)
 
 # -------------------- Message --------------------
 
 message_label = ctk.CTkLabel(
     signup_card,
     text="",
-    font=("Arial", 12),
+    font=("Segoe UI", 14),
     text_color=red
 )
 
-message_label.pack(pady=(6, 2))
-
+message_label.pack(pady=(7, 2))
 
 # -------------------- Sign Up Button --------------------
 
 signup_button = ctk.CTkButton(
     signup_card,
-    text="CREATE ACCOUNT",
-    width=300,
-    height=45,
-    corner_radius=22,
+    text="Create Account",
+    width=330,
+    height=48,
+    corner_radius=10,
     fg_color=purple,
     hover_color=light_purple,
-    text_color=white,
-    font=("Arial", 14, "bold"),
+    text_color=fg,
+    font=("Segoe UI", 14, "bold"),
     command=signup
 )
 
-signup_button.pack(pady=6)
-
+signup_button.pack(pady=7)
 
 # -------------------- Login Link --------------------
 
@@ -358,22 +392,21 @@ login_frame = ctk.CTkFrame(
     fg_color="transparent"
 )
 
-login_frame.pack(pady=(5, 0))
+login_frame.pack(pady=(8, 0))
 
 login_text = ctk.CTkLabel(
     login_frame,
     text="Already have an account?",
-    font=("Arial", 12),
+    font=("Segoe UI", 14),
     text_color=dark_purple
 )
 
 login_text.pack(side="left")
 
-
 login_link = ctk.CTkLabel(
     login_frame,
     text=" Log in",
-    font=("Arial", 12, "bold"),
+    font=("Segoe UI", 14, "bold"),
     text_color=purple,
     cursor="hand2"
 )
@@ -382,17 +415,24 @@ login_link.pack(side="left")
 
 
 def login_hover(event):
-    login_link.configure(font=("Arial", 12, "bold", "underline"))
+    login_link.configure(
+        font=("Segoe UI", 14, "bold", "underline")
+    )
 
 
 def login_leave(event):
-    login_link.configure(font=("Arial", 12, "bold"))
+    login_link.configure(
+        font=("Segoe UI", 14, "bold")
+    )
 
 
 login_link.bind("<Enter>", login_hover)
 login_link.bind("<Leave>", login_leave)
-login_link.bind("<Button-1>", lambda event: open_login())
-
+login_link.bind(
+    "<Button-1>",
+    lambda event: open_login()
+)
 
 # -------------------- Start Program --------------------
+
 window.mainloop()

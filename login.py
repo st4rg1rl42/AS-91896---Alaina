@@ -11,7 +11,6 @@ fg = "#EAE0FD"
 input_bg = "#FBF9FF"
 border_purple = "#B9A8E8"
 red = "#D9534F"
-star_purple = "#C9BAF4"
 
 # -------------------- Window Setup --------------------
 
@@ -21,14 +20,6 @@ window = ctk.CTk()
 window.title("Alaina")
 window.geometry("900x600")
 window.configure(fg_color=bg)
-
-# -------------------- Fonts --------------------
-
-title_font = ("Segoe Script", 38, "bold")
-main_font = ("Segoe UI", 13)
-small_font = ("Segoe UI", 11)
-button_font = ("Segoe UI", 14, "bold")
-
 
 
 # -------------------- Icons --------------------
@@ -116,7 +107,7 @@ login_card.pack_propagate(False)
 title_label = ctk.CTkLabel(
     login_card,
     text="Alaina",
-    font=title_font,
+    font=("Segoe UI", 38, "bold"),
     text_color=purple
 )
 
@@ -169,7 +160,7 @@ username_entry = ctk.CTkEntry(
     text_color=dark_purple,
     placeholder_text="Username",
     placeholder_text_color="#A9A0B8",
-    font=main_font
+    font=("Segoe UI", 13)
 )
 
 username_entry.pack(side="left")
@@ -239,7 +230,7 @@ eye_off_button.pack(
 message_label = ctk.CTkLabel(
     login_card,
     text="",
-    font=("Segoe UI", 11),
+    font=("Segoe UI", 14),
     text_color=red
 )
 
@@ -256,7 +247,7 @@ login_button = ctk.CTkButton(
     fg_color=purple,
     hover_color=light_purple,
     text_color=fg,
-    font=button_font,
+    font=("Segoe UI", 14, "bold"),
     command=login
 )
 
@@ -274,7 +265,7 @@ signup_frame.pack(pady=(12, 0))
 signup_text = ctk.CTkLabel(
     signup_frame,
     text="Don't have an account?",
-    font=small_font,
+    font=("Segoe UI", 14),
     text_color=dark_purple
 )
 
@@ -283,7 +274,7 @@ signup_text.pack(side="left")
 signup_link = ctk.CTkLabel(
     signup_frame,
     text=" Sign up",
-    font=("Segoe UI", 11, "bold"),
+    font=("Segoe UI", 14, "bold"),
     text_color=purple,
     cursor="hand2"
 )
@@ -293,13 +284,13 @@ signup_link.pack(side="left")
 
 def signup_hover(event):
     signup_link.configure(
-        font=("Segoe UI", 11, "bold", "underline")
+        font=("Segoe UI", 14, "bold", "underline")
     )
 
 
 def signup_leave(event):
     signup_link.configure(
-        font=("Segoe UI", 11, "bold")
+        font=("Segoe UI", 14, "bold")
     )
 
 
