@@ -246,19 +246,33 @@ login_button.pack(pady=7)
 
 # -------------------- Sign Up Button --------------------
 
-signup_button = ctk.CTkButton(
+# -------------------- Sign Up Link --------------------
+
+signup_frame = ctk.CTkFrame(
     login_card,
-    text="SIGN UP",
-    width=300,
-    height=45,
-    corner_radius=22,
-    fg_color="#D9CCF7",
-    hover_color=light_purple,
-    text_color=dark_purple,
-    font=("Arial", 14, "bold")
+    fg_color="transparent"
 )
 
-signup_button.pack(pady=7)
+signup_frame.pack(pady=(8, 0))
+
+signup_text = ctk.CTkLabel(
+    signup_frame,
+    text="Don't have an account?",
+    font=("Arial", 12),
+    text_color=dark_purple
+)
+
+signup_text.pack(side="left")
+
+signup_link = ctk.CTkLabel(
+    signup_frame,
+    text=" Sign up",
+    font=("Arial", 12, "bold"),
+    text_color=purple,
+    cursor="hand2"
+)
+
+signup_link.pack(side="left")
 
 
 # -------------------- Start Program --------------------
