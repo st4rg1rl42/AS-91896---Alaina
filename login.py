@@ -1,5 +1,5 @@
-
 import customtkinter as ctk
+from PIL import Image
 
 # -------------------- Colour Constants --------------------
 
@@ -17,208 +17,250 @@ ctk.set_appearance_mode("light")
 window = ctk.CTk()
 window.title("Alaina")
 window.geometry("900x600")
-window.minsize(700, 500)
 window.configure(fg_color=bg)
 
-# -------------------- Sign Up Page --------------------
 
-signup_frame = ctk.CTkFrame(
-    window,
-    fg_color=white,
-    corner_radius=20
+# -------------------- Load Icons --------------------
+
+user_icon = ctk.CTkImage(
+    light_image=Image.open("user.png"),
+    size=(20, 20)
 )
 
-signup_frame.pack(
-    expand=True,
-    padx=100,
-    pady=60
+lock_icon = ctk.CTkImage(
+    light_image=Image.open("lock.png"),
+    size=(20, 20)
 )
 
-# -------------------- Title --------------------
-
-title_label = ctk.CTkLabel(
-    signup_frame,
-    text="Alaina 💜",
-    font=("Trebuchet MS", 32, "bold"),
-    text_color=purple
+eye_icon = ctk.CTkImage(
+    light_image=Image.open("eye.png"),
+    size=(20, 20)
 )
 
-title_label.pack(
-    padx=60,
-    pady=(40, 10)
+eye_off_icon = ctk.CTkImage(
+    light_image=Image.open("eye_off.png"),
+    size=(20, 20)
 )
 
-subtitle_label = ctk.CTkLabel(
-    signup_frame,
-    text="Create your profile",
-    font=("Trebuchet MS", 17),
-    text_color=dark_purple
-)
 
-subtitle_label.pack(
-    pady=(0, 30)
-)
-
-# -------------------- Username Input --------------------
-
-username_entry = ctk.CTkEntry(
-    signup_frame,
-    width=230,
-    height=40,
-    placeholder_text="Username",
-    font=("Trebuchet MS", 13)
-)
-
-username_entry.pack(
-    pady=10
-)
-
-# -------------------- Password Input --------------------
-
-# Frame keeps the password entry and eye button together
-password_frame = ctk.CTkFrame(
-    signup_frame,
-    fg_color="transparent"
-)
-
-password_frame.pack(
-    pady=10
-)
-
-password_entry = ctk.CTkEntry(
-    password_frame,
-    width=190,
-    height=40,
-    placeholder_text="Password",
-    show="*",
-    font=("Trebuchet MS", 13)
-)
-
-password_entry.pack(
-    side="left"
-)
-
-# Button used to show/hide the password
-password_visible = False
-
+# -------------------- Functions --------------------
 
 def toggle_password():
-    """Show or hide the password when the eye button is clicked."""
-    global password_visible
+    """Show or hide the password entered by the user."""
 
-    if password_visible:
-        password_entry.configure(show="*")
-        eye_button.configure(text="◉")
-        password_visible = False
-
-    else:
+    if password_entry.cget("show") == "*":
         password_entry.configure(show="")
-        eye_button.configure(text="◉")
-        password_visible = True
+        eye_button.configure(image=eye_off_icon)
+    else:
+        password_entry.configure(show="*")
+        eye_button.configure(image=eye_icon)
 
 
-eye_button = ctk.CTkButton(
-    password_frame,
-    text="◉",
-    width=40,
-    height=40,
-    corner_radius=8,
-    fg_color=white,
-    hover_color="#EDE7FA",
-    text_color=dark_purple,
-    command=toggle_password
-)
-
-eye_button.pack(
-    side="left",
-    padx=(5, 0)
-)
-
-# -------------------- Validation Message --------------------
-
-message_label = ctk.CTkLabel(
-    signup_frame,
-    text="",
-    font=("Trebuchet MS", 13),
-    text_color=red
-)
-
-message_label.pack(
-    pady=10
-)
-
-
-def create_account():
-    """Validate the username and password entered by the user."""
+def login():
+    """Check that the username and password fields are not empty."""
 
     username = username_entry.get().strip()
     password = password_entry.get()
 
-    if username == "":
+    if not username or not password:
         message_label.configure(
-            text="Please enter a username.",
+            text="Please enter your username and password.",
             text_color=red
         )
-        return
-
-    if password == "":
+    else:
         message_label.configure(
-            text="Please enter a password.",
-            text_color=red
+            text="Login successful!",
+            text_color=purple
         )
-        return
-
-    if len(username) < 3:
-        message_label.configure(
-            text="Username must contain at least 3 characters.",
-            text_color=red
-        )
-        return
-
-    if len(password) < 6:
-        message_label.configure(
-            text="Password must contain at least 6 characters.",
-            text_color=red
-        )
-        return
-
-    message_label.configure(
-        text="Account created successfully!",
-        text_color=purple
-    )
 
 
-# -------------------- Create Account Button --------------------
+# -------------------- Main Card --------------------
 
-create_button = ctk.CTkButton(
-    signup_frame,
-    text="Create Account",
-    width=230,
-    height=45,
-    corner_radius=12,
-    fg_color=purple,
-    hover_color=light_purple,
-    font=("Trebuchet MS", 14, "bold"),
-    command=create_account
+login_card = ctk.CTkFrame(
+    window,
+    width=420,
+    height=470,
+    corner_radius=30,
+    fg_color=white
 )
 
-create_button.pack(
-    pady=10
+login_card.place(
+    relx=0.5,
+    rely=0.5,
+    anchor="center"
 )
 
-# -------------------- Login --------------------
+login_card.pack_propagate(False)
 
-login_label = ctk.CTkLabel(
-    signup_frame,
-    text="Already have an account? Log in",
-    font=("Trebuchet MS", 13),
+
+# -------------------- Title --------------------
+
+title_label = ctk.CTkLabel(
+    login_card,
+    text="Welcome Back! 💜",
+    font=("Arial", 30, "bold"),
+    text_color=purple
+)
+
+title_label.pack(pady=(55, 5))
+
+
+subtitle_label = ctk.CTkLabel(
+    login_card,
+    text="Log in to your profile",
+    font=("Arial", 14),
     text_color=dark_purple
 )
 
-login_label.pack(
-    pady=(10, 30)
+subtitle_label.pack(pady=(0, 25))
+
+
+# -------------------- Username --------------------
+
+username_frame = ctk.CTkFrame(
+    login_card,
+    width=300,
+    height=45,
+    corner_radius=22,
+    fg_color="#F3EEFF"
 )
 
-# -------------------- Run Program --------------------
+username_frame.pack(pady=7)
+username_frame.pack_propagate(False)
+
+
+# User icon
+
+username_icon = ctk.CTkLabel(
+    username_frame,
+    text="",
+    image=user_icon
+)
+
+username_icon.pack(side="left", padx=(15, 5))
+
+
+# Username entry
+
+username_entry = ctk.CTkEntry(
+    username_frame,
+    width=245,
+    height=40,
+    border_width=0,
+    fg_color="transparent",
+    text_color=dark_purple,
+    placeholder_text="Username",
+    placeholder_text_color="#A9A0B8"
+)
+
+username_entry.pack(side="left")
+
+
+# -------------------- Password --------------------
+
+password_frame = ctk.CTkFrame(
+    login_card,
+    width=300,
+    height=45,
+    corner_radius=22,
+    fg_color="#F3EEFF"
+)
+
+password_frame.pack(pady=7)
+password_frame.pack_propagate(False)
+
+
+# Lock icon
+
+password_icon = ctk.CTkLabel(
+    password_frame,
+    text="",
+    image=lock_icon
+)
+
+password_icon.pack(side="left", padx=(15, 5))
+
+
+# Password entry
+
+password_entry = ctk.CTkEntry(
+    password_frame,
+    width=200,
+    height=40,
+    border_width=0,
+    fg_color="transparent",
+    text_color=dark_purple,
+    placeholder_text="Password",
+    placeholder_text_color="#A9A0B8",
+    show="*"
+)
+
+password_entry.pack(side="left")
+
+
+# Eye button
+
+eye_button = ctk.CTkButton(
+    password_frame,
+    text="",
+    image=eye_icon,
+    width=35,
+    height=35,
+    fg_color="transparent",
+    hover_color="#E8DFFF",
+    command=toggle_password
+)
+
+eye_button.pack(side="right", padx=5)
+
+
+# -------------------- Message --------------------
+
+message_label = ctk.CTkLabel(
+    login_card,
+    text="",
+    font=("Arial", 12),
+    text_color=red
+)
+
+message_label.pack(pady=(8, 3))
+
+
+# -------------------- Login Button --------------------
+
+login_button = ctk.CTkButton(
+    login_card,
+    text="LOG IN",
+    width=300,
+    height=45,
+    corner_radius=22,
+    fg_color=purple,
+    hover_color=light_purple,
+    text_color=white,
+    font=("Arial", 14, "bold"),
+    command=login
+)
+
+login_button.pack(pady=7)
+
+
+# -------------------- Sign Up Button --------------------
+
+signup_button = ctk.CTkButton(
+    login_card,
+    text="SIGN UP",
+    width=300,
+    height=45,
+    corner_radius=22,
+    fg_color="#D9CCF7",
+    hover_color=light_purple,
+    text_color=dark_purple,
+    font=("Arial", 14, "bold")
+)
+
+signup_button.pack(pady=7)
+
+
+# -------------------- Start Program --------------------
 
 window.mainloop()
