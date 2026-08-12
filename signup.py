@@ -47,7 +47,7 @@ eye_off_icon = ctk.CTkImage(
 def valid_email(email):
     """Check whether the email has a valid format."""
 
-    pattern = r"^[^@\s]+@[^@\s]+\.[^@\s]+$"
+    pattern = r"^[^@\s]+@[^@\s]+\.[^@\s]+$"   # Had to google how you validate email addresses in python, this is the regex pattern I found that works for most email addresses
     return re.match(pattern, email) is not None
 
 
