@@ -4,12 +4,12 @@ from accounts import check_login
 
 # -------------------- Colours --------------------
 
-purple = "#6C4AB6"
-light_purple = "#9D8DF1"
-bg = "#D6C3FC"
-dark_purple = "#33244A"
-fg = "#EAE0FD"
-input_bg = "#FBF9FF"
+purple = "#7C5139"
+light_purple = "#B98C70"
+bg = "#F9EBDD"
+dark_purple = "#E4C3A9"
+fg = "#FFFDF9"
+input_bg = "#FFF9F8"
 border_purple = "#B9A8E8"
 red = "#D9534F"
 
@@ -114,7 +114,7 @@ login_card.pack_propagate(False)
 title_label = ctk.CTkLabel(
     login_card,
     text="Alaina",
-    font=("Segoe UI", 38, "bold"),
+    font=("Cooper Black", 38, "bold"),
     text_color=purple
 )
 
