@@ -85,12 +85,14 @@ def toggle_confirm_password():
 
 
 def signup():
-    """Check that all sign-up fields are valid."""
+    """Check that all sign-up fields are valid and create an account."""
 
     username = username_entry.get().strip()
     email = email_entry.get().strip()
     password = password_entry.get()
     confirm_password = confirm_password_entry.get()
+
+    accounts = load_accounts()
 
     if not username or not email or not password or not confirm_password:
         message_label.configure(
@@ -98,9 +100,21 @@ def signup():
             text_color=red
         )
 
+    elif username in accounts:
+        message_label.configure(
+            text="Username already exists. Please choose another.",
+            text_color=red
+        )
+
     elif not valid_email(email):
         message_label.configure(
             text="Please enter a valid email address.",
+            text_color=red
+        )
+
+    elif len(password) < 5:
+        message_label.configure(
+            text="Password must be at least 5 characters.",
             text_color=red
         )
 
@@ -111,10 +125,12 @@ def signup():
         )
 
     else:
-        message_label.configure(
-            text="Account created successfully!",
-            text_color=purple
-        )
+        save_account(username, email, password)
+
+        window.destroy()
+
+        import home
+        importlib.reload(home)
 
 
 # -------------------- Main Card --------------------
