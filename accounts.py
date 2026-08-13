@@ -189,3 +189,29 @@ def toggle_like(post_id):
             return True
 
     return False
+
+def delete_post(post_id):
+    """Delete a post if the current user created it."""
+
+    posts = load_posts()
+
+    username = get_current_user()
+
+    if username is None:
+        return False
+
+    for post in posts:
+
+        if post["id"] == post_id:
+
+            # Only the person who created the post can delete it
+            if post["username"] != username:
+                return False
+
+            posts.remove(post)
+
+            save_posts(posts)
+
+            return True
+
+    return False

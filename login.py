@@ -94,7 +94,7 @@ def login():
 
         window.destroy()
 
-        import home
+        import main
 
 # -------------------- Main Card --------------------
 

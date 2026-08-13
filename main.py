@@ -1,4 +1,3 @@
-from accounts import logout_user
 import customtkinter as ctk
 import importlib
 import navbar
@@ -7,6 +6,8 @@ import discussions
 import academic
 import advice
 import support
+
+from accounts import logout_user
 
 
 # -------------------- Colours --------------------

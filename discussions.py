@@ -1,11 +1,11 @@
 import customtkinter as ctk
-
 from accounts import (
     get_current_user,
     load_posts,
     create_post,
     add_reply,
-    toggle_like
+    toggle_like,
+    delete_post
 )
 
 
@@ -399,6 +399,40 @@ def create_page(parent):
         reply_button.configure(
             command=show_reply_box
         )
+
+        reply_button.configure(
+            command=show_reply_box
+        )
+
+        # -------------------- Delete Button --------------------
+
+        if username == get_current_user():
+
+            delete_button = ctk.CTkButton(
+                buttons,
+                text="🗑 Delete",
+                width=80,
+                height=30,
+                fg_color="transparent",
+                hover_color="#FFFFFF",
+                text_color=dark_purple
+            )
+
+            delete_button.pack(
+                side="left",
+                padx=5
+            )
+
+            def delete_this_post():
+
+                successful = delete_post(post_id)
+
+                if successful:
+                    refresh_feed()
+
+            delete_button.configure(
+                command=delete_this_post
+            )
 
         # -------------------- Replies --------------------
 
