@@ -212,6 +212,8 @@ def create_page(parent):
             command=lambda: like(like_button)
         )
 
+        # -------------------- Reply --------------------
+
         reply_button = ctk.CTkButton(
             buttons,
             text="💬 Reply",
@@ -225,6 +227,99 @@ def create_page(parent):
         reply_button.pack(
             side="left",
             padx=5
+        )
+
+
+        def show_reply_box():
+
+            # Prevent multiple reply boxes
+            if hasattr(post, "reply_box"):
+                return
+
+            reply_box = ctk.CTkFrame(
+                post,
+                fg_color="#F7F3FF",
+                corner_radius=12
+            )
+
+            reply_box.pack(
+                fill="x",
+                padx=15,
+                pady=(0, 15)
+            )
+
+            post.reply_box = reply_box
+
+            reply_entry = ctk.CTkEntry(
+                reply_box,
+                placeholder_text="Write a reply anonymously...",
+                height=38,
+                corner_radius=10,
+                fg_color="white",
+                text_color=dark_purple
+            )
+
+            reply_entry.pack(
+                side="left",
+                fill="x",
+                expand=True,
+                padx=(10, 5),
+                pady=10
+            )
+
+            send_button = ctk.CTkButton(
+                reply_box,
+                text="Send",
+                width=60,
+                height=38,
+                corner_radius=10,
+                fg_color=purple,
+                hover_color="#57399A",
+                command=lambda: send_reply(
+                    reply_entry,
+                    reply_box
+                )
+            )
+
+            send_button.pack(
+                side="right",
+                padx=(5, 10),
+                pady=10
+            )
+
+            reply_entry.focus()
+
+
+        def send_reply(entry, reply_box):
+
+            reply = entry.get().strip()
+
+            if reply == "":
+                return
+
+            reply_label = ctk.CTkLabel(
+                post,
+                text="@anonymous_student  " + reply,
+                font=("Arial", 13),
+                text_color=dark_purple,
+                wraplength=600,
+                justify="left"
+            )
+
+            reply_label.pack(
+                anchor="w",
+                padx=25,
+                pady=(0, 10)
+            )
+
+            reply_box.destroy()
+
+            if hasattr(post, "reply_box"):
+                del post.reply_box
+
+
+        reply_button.configure(
+            command=show_reply_box
         )
 
     # -------------------- Like --------------------
@@ -245,13 +340,13 @@ def create_page(parent):
     )
 
     add_post(
-        "anonymous_student",
+        "foxy123",
         "The internal is due tommorow, am i cooked",
         blue
     )
 
     add_post(
-        "anonymous_student",
+        "BOB",
         "I love digital technology<3",
         green
     )
@@ -260,6 +355,14 @@ def create_page(parent):
         "anonymous_student",
         "What are everyone's favourite ways to actually relax after school?",
         yellow
+    )
+
+
+    # -------------------- Show Page --------------------
+
+    page.pack(
+        fill="both",
+        expand=True
     )
 
     return page
