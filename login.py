@@ -1,5 +1,6 @@
 import customtkinter as ctk
 from PIL import Image
+from accounts import check_login
 
 # -------------------- Colours --------------------
 
@@ -67,7 +68,7 @@ def toggle_password():
 
 
 def login():
-    """Check that the username and password fields are not empty."""
+    """Check whether the account exists and the password is correct."""
 
     username = username_entry.get().strip()
     password = password_entry.get()
@@ -77,11 +78,16 @@ def login():
             text="Please enter your username and password.",
             text_color=red
         )
-    else:
+
+    elif not check_login(username, password):
         message_label.configure(
-            text="Login successful!",
-            text_color=purple
+            text="Account not found. Please sign up.",
+            text_color=red
         )
+
+    else:
+        window.destroy()
+        import home
 
 # -------------------- Main Card --------------------
 

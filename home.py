@@ -35,9 +35,8 @@ button_font = ("Segoe UI", 13, "bold")
 def open_page(page):
     """Open a different page."""
 
-    # These will be connected to the actual pages later.
     message_label.configure(
-        text=f"{page} page coming soon!",
+        text=f"",
         text_color=purple
     )
 
@@ -72,7 +71,7 @@ top_bar.pack_propagate(False)
 logo_label = ctk.CTkLabel(
     top_bar,
     text="Alaina",
-    font=("Segoe Script", 28, "bold"),
+    font=("Segoe UI", 28, "bold"),
     text_color=purple
 )
 

@@ -1,3 +1,4 @@
+from accounts import save_account
 import customtkinter as ctk
 from PIL import Image
 import re
@@ -85,7 +86,7 @@ def toggle_confirm_password():
 
 
 def signup():
-    """Check that all sign-up fields are valid."""
+    """Check that all sign-up fields are valid and create an account."""
 
     username = username_entry.get().strip()
     email = email_entry.get().strip()
@@ -104,6 +105,12 @@ def signup():
             text_color=red
         )
 
+    elif len(password) < 5:
+        message_label.configure(
+            text="Password must be at least 5 characters.",
+            text_color=red
+        )
+
     elif password != confirm_password:
         message_label.configure(
             text="Passwords do not match.",
@@ -111,8 +118,10 @@ def signup():
         )
 
     else:
+        save_account(username, email, password)
+
         message_label.configure(
-            text="Account created successfully!",
+            text="Account created! You can now log in.",
             text_color=purple
         )
 
