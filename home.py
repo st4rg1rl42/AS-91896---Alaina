@@ -18,20 +18,30 @@ blue_tile = "#D6E5F5"
 green_tile = "#DCEBD9"
 peach_tile = "#F6DEC9"
 
+# Tile hover colours
+pink_hover = "#EAC5DA"
+blue_hover = "#C4D9EC"
+green_hover = "#C9DEC5"
+peach_hover = "#EFCDB5"
+
 # -------------------- Window Setup --------------------
 
 ctk.set_appearance_mode("light")
 
 window = ctk.CTk()
+
 window.title("Alaina")
 window.geometry("900x600")
 window.minsize(700, 500)
-window.configure(fg_color=bg)
+
+window.configure(
+    fg_color=bg
+)
 
 # -------------------- Fonts --------------------
 
 title_font = ("Segoe UI", 32, "bold")
-heading_font = ("Trebuchet MS", 19, "bold")
+heading_font = ("Trebuchet MS", 20, "bold")
 main_font = ("Segoe UI", 13)
 small_font = ("Segoe UI", 11)
 button_font = ("Segoe UI", 13, "bold")
@@ -40,14 +50,16 @@ button_font = ("Segoe UI", 13, "bold")
 
 def open_page(page):
     """Open a different page."""
+    
     message_label.configure(
-        text=f"",
+        text="",
         text_color=purple
     )
 
 
 def logout():
     """Return to the login page."""
+    
     window.destroy()
 
     import login
@@ -171,24 +183,111 @@ options_frame.pack(
 
 options_frame.grid_columnconfigure(0, weight=1)
 options_frame.grid_columnconfigure(1, weight=1)
+
 options_frame.grid_rowconfigure(0, weight=1)
 options_frame.grid_rowconfigure(1, weight=1)
 
+# -------------------- Card Function --------------------
+
+def create_card(parent, emoji, title, description, colour, hover_colour, command):
+    """Create a clickable information card."""
+
+    card = ctk.CTkFrame(
+        parent,
+        corner_radius=20,
+        fg_color=colour,
+        border_width=0
+    )
+
+    # Make the whole card clickable
+    card.bind(
+        "<Button-1>",
+        lambda event: command()
+    )
+
+    # -------------------- Title Row --------------------
+
+    title_frame = ctk.CTkFrame(
+        card,
+        fg_color="transparent"
+    )
+
+    title_frame.pack(
+        pady=(25, 5)
+    )
+
+    title_frame.bind(
+        "<Button-1>",
+        lambda event: command()
+    )
+
+    # Emoji
+    emoji_label = ctk.CTkLabel(
+        title_frame,
+        text=emoji,
+        font=("Segoe UI Emoji", 25),
+        text_color=dark_purple
+    )
+
+    emoji_label.pack(
+        side="left",
+        padx=(0, 8)
+    )
+
+    emoji_label.bind(
+        "<Button-1>",
+        lambda event: command()
+    )
+
+    # Title
+    title_label = ctk.CTkLabel(
+        title_frame,
+        text=title,
+        font=heading_font,
+        text_color=dark_purple
+    )
+
+    title_label.pack(
+        side="left"
+    )
+
+    title_label.bind(
+        "<Button-1>",
+        lambda event: command()
+    )
+
+    # -------------------- Description --------------------
+
+    description_label = ctk.CTkLabel(
+        card,
+        text=description,
+        font=main_font,
+        text_color=dark_purple,
+        justify="center"
+    )
+
+    description_label.pack(
+        pady=(5, 20)
+    )
+
+    description_label.bind(
+        "<Button-1>",
+        lambda event: command()
+    )
+
+    return card
+
+
 # -------------------- Anonymous Discussions --------------------
 
-discussion_card = ctk.CTkButton(
+discussion_card = create_card(
     options_frame,
-    text="Anonymous Discussions 💬  \n\n"
-         "Talk, share and connect with\n"
-         "other students anonymously.",
-    width=300,
-    height=150,
-    corner_radius=20,
-    fg_color=pink_tile,
-    hover_color="#EAC5DA",
-    text_color=dark_purple,
-    font=main_font,
-    command=lambda: open_page("Anonymous Discussions")
+    "Anonymous Discussions",
+    "💬",
+    "Talk, share and connect with\nother students anonymously.",
+    pink_tile,
+    pink_hover,
+    lambda: open_page("Anonymous Discussions")
 )
 
 discussion_card.grid(
@@ -201,19 +300,14 @@ discussion_card.grid(
 
 # -------------------- Academic Help --------------------
 
-academic_card = ctk.CTkButton(
+academic_card = create_card(
     options_frame,
-    text="📚  Academic Help\n\n"
-         "Tips for study, school stress\n"
-         "and staying organised.",
-    width=300,
-    height=150,
-    corner_radius=20,
-    fg_color=blue_tile,
-    hover_color="#C4D9EC",
-    text_color=dark_purple,
-    font=main_font,
-    command=lambda: open_page("Academic Help")
+    "Academic Help",
+    "📚",
+    "Tips for study, school stress\nand staying organised.",
+    blue_tile,
+    blue_hover,
+    lambda: open_page("Academic Help")
 )
 
 academic_card.grid(
@@ -224,21 +318,16 @@ academic_card.grid(
     sticky="nsew"
 )
 
-# -------------------- Advice --------------------
+# -------------------- Life & Social Advice --------------------
 
-advice_card = ctk.CTkButton(
+advice_card = create_card(
     options_frame,
-    text="💡  Life & Social Advice\n\n"
-         "Get advice about friendships,\n"
-         "school and everyday situations.",
-    width=300,
-    height=150,
-    corner_radius=20,
-    fg_color=peach_tile,
-    hover_color="#EFCDB5",
-    text_color=dark_purple,
-    font=main_font,
-    command=lambda: open_page("Life & Social Advice")
+    "Life & Social Advice",
+    "💡",
+    "Get advice about friendships,\nschool and everyday situations.",
+    peach_tile,
+    peach_hover,
+    lambda: open_page("Life & Social Advice")
 )
 
 advice_card.grid(
@@ -249,21 +338,16 @@ advice_card.grid(
     sticky="nsew"
 )
 
-# -------------------- Support --------------------
+# -------------------- Support & Guidance --------------------
 
-support_card = ctk.CTkButton(
+support_card = create_card(
     options_frame,
-    text="🧠  Support & Guidance\n\n"
-         "Find helpful information and\n"
-         "support services for students.",
-    width=300,
-    height=150,
-    corner_radius=20,
-    fg_color=green_tile,
-    hover_color="#C9DEC5",
-    text_color=dark_purple,
-    font=main_font,
-    command=lambda: open_page("Support & Guidance")
+    "Support & Guidance",
+    "🧠",
+    "Find helpful information and\nsupport services for students.",
+    green_tile,
+    green_hover,
+    lambda: open_page("Support & Guidance")
 )
 
 support_card.grid(
