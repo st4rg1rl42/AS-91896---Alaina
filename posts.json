@@ -1,1 +1,21 @@
-[]
+[
+    {
+        "id": 1,
+        "username": "hey",
+        "text": "hihihi",
+        "likes": [
+            "hey",
+            "he"
+        ],
+        "replies": [
+            {
+                "username": "hey",
+                "text": "heo"
+            },
+            {
+                "username": "he",
+                "text": "hyuh"
+            }
+        ]
+    }
+]

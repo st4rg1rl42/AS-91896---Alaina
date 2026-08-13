@@ -1,5 +1,8 @@
 import customtkinter as ctk
 import importlib
+import subprocess
+import sys
+
 import navbar
 import home
 import discussions
@@ -104,15 +107,15 @@ def navigate(page_name):
 # -------------------- Logout --------------------
 
 def logout():
-    """Return to the login page."""
+    """Log out and return to the login page."""
 
     logout_user()
 
     window.destroy()
 
-    import login
-    importlib.reload(login)
-
+    subprocess.Popen(
+        [sys.executable, "login.py"]
+    )
 
 # -------------------- Navigation Bar --------------------
 
