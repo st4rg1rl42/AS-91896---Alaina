@@ -1,203 +1,129 @@
-"""
-Alaina
-Author: Laaibah Ghelani
-Date: 20th June, 2026
-
-Purpose: A student support application that helps high school students
-access study tips, wellbeing resources, social advice and career
-guidance.
-
-Version: 0.0.1
-"""
-
-import tkinter as tk
-from tkinter import messagebox
-import tkinter.font as tkfont
-
-# =========================
-# Constants
-# =========================
-
-WINDOW_WIDTH = 1000
-WINDOW_HEIGHT = 500
-
-BACKGROUND = "#F5F0FF"     
-PRIMARY = "#6C4AB6"
-SECONDARY = "#9D8DF1"
-BUTTON = "#8A6EDB"
-BUTTON_HOVER = "#7455C7"
-TEXT = "#2E234D"          
-WHITE = "#FFFFFF"
-
-TITLE_FONT = ("Times New Roman", 30, "bold") #Century Gothic
-HEADING_FONT = ("Times New Roman", 16, "bold") #Comic Sans MS
-TEXT_FONT = ("Segoe UI", 12)
-
-# =========================
-# Functions
-# =========================
-
-def get_started(): # Runs when the Get Started button is clicked
-    messagebox.showinfo(
-        "Alaina",
-        "hi!"
-    )
+import customtkinter as ctk
+import importlib
+import navbar
+import home
+import discussions
+import academic
+import advice
+import support
 
 
-def show_about():# Displays information about the application
-    messagebox.showinfo(
-        "About",
-        "Alaina\n\n"
-        "Created for Digital Technologies.\n\n"
-        "Helping students navigate life."
-    )
+# -------------------- Colours --------------------
+
+bg = "#D6C3FC"
+purple = "#6C4AB6"
 
 
-# =========================
-# Main Window
-# =========================
+# -------------------- Window Setup --------------------
 
-window = tk.Tk()
+ctk.set_appearance_mode("light")
+
+window = ctk.CTk()
+
 window.title("Alaina")
-window.geometry("1000x500")
-window.configure(bg=BACKGROUND)
-window.resizable(False, False)
+window.geometry("900x600")
+window.minsize(700, 500)
 
-# =========================
-# Menu Bar
-# =========================
+window.configure(
+    fg_color=bg
+)
 
-menu_bar = tk.Menu(
+
+# -------------------- Page Container --------------------
+
+page_container = ctk.CTkFrame(
     window,
-    bg="#6C4AB6",
-    fg="white",
-    activebackground="#FFFFF",
-    activeforeground="white")
+    fg_color=bg
+)
 
-file_menu = tk.Menu(
-    menu_bar,
-    tearoff=0,
-    bg="#F5F0FF",
-    fg="#33244A",
-    activebackground="#9D8DF1",
-    activeforeground="white")
-file_menu.add_command(label="Exit", command=window.destroy)
+page_container.pack(
+    fill="both",
+    expand=True
+)
 
-help_menu = tk.Menu(
-    menu_bar,
-    tearoff=0,
-    bg="#F5F0FF",
-    fg="#33244A",
-    activebackground="#9D8DF1",
-    activeforeground="white")
-help_menu.add_command(label="About", command=show_about)
 
-menu_bar.add_cascade(label="File", menu=file_menu)
-menu_bar.add_cascade(label="Help", menu=help_menu)
+# -------------------- Current Page --------------------
 
-window.config(menu=menu_bar)
+current_page = None
 
-# =========================
-# Title
-# =========================
 
-title_label = tk.Label(
+# -------------------- Change Page --------------------
+
+def navigate(page_name):
+    """Change the page shown underneath the navbar."""
+
+    global current_page
+
+    # Remove the current page
+    if current_page is not None:
+        current_page.destroy()
+
+    # Create the new page
+    if page_name == "Home":
+
+        current_page = home.create_page(
+            page_container,
+            navigate
+        )
+
+    elif page_name == "Anonymous Discussions":
+
+        current_page = discussions.create_page(
+            page_container
+        )
+
+    elif page_name == "Academic Help":
+
+        current_page = academic.create_page(
+            page_container
+        )
+
+    elif page_name == "Life & Social Advice":
+
+        current_page = advice.create_page(
+            page_container
+        )
+
+    elif page_name == "Support & Guidance":
+
+        current_page = support.create_page(
+            page_container
+        )
+
+    elif page_name == "Profile":
+
+        print("")
+
+    elif page_name == "Settings":
+
+        print("")
+
+
+# -------------------- Logout --------------------
+
+def logout():
+    """Return to the login page."""
+
+    window.destroy()
+
+    import login
+    importlib.reload(login)
+
+
+# -------------------- Navigation Bar --------------------
+
+navbar.create_navbar(
     window,
-    text="Alaina",
-    font=TITLE_FONT,
-    bg=BACKGROUND,
-    fg=PRIMARY
+    navigate,
+    logout
 )
-title_label.pack(pady=(40, 10))
 
-subtitle = tk.Label(
-    window,
-    text="Navigate school with confidence.",
-    font=("Segoe UI", 14),
-    bg=BACKGROUND,
-    fg="gray30"
-)
-subtitle.pack()
 
-# =========================
-# Get Started Button
-# =========================
+# -------------------- Start on Home --------------------
 
-start_button = tk.Button(
-    window,
-    text="Get Started",
-    font=("Segoe UI", 14, "bold"),
-    bg=BUTTON,
-    fg="white",
-    width=18,
-    height=2,
-    relief="flat",
-    command=get_started
-)
-start_button.pack(pady=40)
+navigate("Home")
 
-# =========================
-# Features Section
-# =========================
 
-features_frame = tk.Frame(window, bg=BACKGROUND)
-features_frame.pack()
-
-study = tk.Label(
-    features_frame,
-    text="Study",
-    font=HEADING_FONT,
-    bg=BACKGROUND,
-    fg=PRIMARY,
-    width=15
-)
-study.grid(row=0, column=0, padx=15)
-
-wellbeing = tk.Label(
-    features_frame,
-    text="Wellbeing",
-    font=HEADING_FONT,
-    bg=BACKGROUND,
-    fg=PRIMARY,
-    width=15
-)
-wellbeing.grid(row=0, column=1, padx=15)
-
-social = tk.Label(
-    features_frame,
-    text="Social",
-    font=HEADING_FONT,
-    bg=BACKGROUND,
-    fg=PRIMARY,
-    width=15
-)
-social.grid(row=0, column=2, padx=15)
-
-career = tk.Label(
-    features_frame,
-    text="Careers",
-    font=HEADING_FONT,
-    bg=BACKGROUND,
-    fg=PRIMARY,
-    width=15
-)
-career.grid(row=0, column=3, padx=15)
-
-# =========================
-# Footer
-# =========================
-
-footer = tk.Label(
-    window,
-    text="Designed using real student survey feedback.",
-    font=("Segoe UI", 10),
-    bg=BACKGROUND,
-    fg="gray50"
-)
-footer.pack(side="bottom", pady=25)
-
-# =========================
-# Run Program
-# =========================
+# -------------------- Start Program --------------------
 
 window.mainloop()
