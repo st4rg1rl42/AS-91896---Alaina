@@ -3,7 +3,10 @@ import os
 import hashlib
 
 
+# -------------------- Files --------------------
+
 ACCOUNT_FILE = "accounts.json"
+POST_FILE = "posts.json"
 
 
 # -------------------- Password --------------------
@@ -61,7 +64,7 @@ current_user = None
 
 
 def set_current_user(username):
-    """Remember which user is currently logged in."""
+    """Remember the user who is currently logged in."""
 
     global current_user
 
@@ -75,20 +78,17 @@ def get_current_user():
 
 
 def logout_user():
-    """Forget the currently logged-in user."""
+    """Log out the current user."""
 
     global current_user
 
     current_user = None
 
 
-# -------------------- Discussions --------------------
-
-POST_FILE = "posts.json"
-
+# -------------------- Posts --------------------
 
 def load_posts():
-    """Load all discussion posts."""
+    """Load all saved discussion posts."""
 
     if not os.path.exists(POST_FILE):
         return []
@@ -105,17 +105,26 @@ def save_posts(posts):
 
 
 def create_post(text):
-    """Create and save a new discussion post."""
+    """Create and save a new post."""
 
     posts = load_posts()
 
     username = get_current_user()
 
+    if username is None:
+        return False
+
+    # Give the new post a unique ID
+    if posts:
+        new_id = max(post["id"] for post in posts) + 1
+    else:
+        new_id = 1
+
     new_post = {
-        "id": len(posts) + 1,
+        "id": new_id,
         "username": username,
         "text": text,
-        "likes": 0,
+        "likes": [],
         "replies": []
     }
 
@@ -123,13 +132,18 @@ def create_post(text):
 
     save_posts(posts)
 
+    return True
+
 
 def add_reply(post_id, text):
-    """Add a reply to an existing post."""
+    """Save a reply to a post."""
 
     posts = load_posts()
 
     username = get_current_user()
+
+    if username is None:
+        return False
 
     for post in posts:
 
@@ -142,6 +156,36 @@ def add_reply(post_id, text):
 
             post["replies"].append(reply)
 
-            break
+            save_posts(posts)
 
-    save_posts(posts)
+            return True
+
+    return False
+
+
+# -------------------- Likes --------------------
+
+def toggle_like(post_id):
+    """Like or unlike a post."""
+
+    posts = load_posts()
+
+    username = get_current_user()
+
+    if username is None:
+        return False
+
+    for post in posts:
+
+        if post["id"] == post_id:
+
+            if username in post["likes"]:
+                post["likes"].remove(username)
+            else:
+                post["likes"].append(username)
+
+            save_posts(posts)
+
+            return True
+
+    return False

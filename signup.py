@@ -1,4 +1,4 @@
-from accounts import save_account
+from accounts import save_account, load_accounts
 import customtkinter as ctk
 from PIL import Image
 import re
@@ -93,32 +93,50 @@ def signup():
     password = password_entry.get()
     confirm_password = confirm_password_entry.get()
 
+    accounts = load_accounts()
+
     if not username or not email or not password or not confirm_password:
+
         message_label.configure(
             text="Please fill in all fields.",
             text_color=red
         )
 
+    elif username in accounts:
+
+        message_label.configure(
+            text="That username is already taken.",
+            text_color=red
+        )
+
     elif not valid_email(email):
+
         message_label.configure(
             text="Please enter a valid email address.",
             text_color=red
         )
 
     elif len(password) < 5:
+
         message_label.configure(
             text="Password must be at least 5 characters.",
             text_color=red
         )
 
     elif password != confirm_password:
+
         message_label.configure(
             text="Passwords do not match.",
             text_color=red
         )
 
     else:
-        save_account(username, email, password)
+
+        save_account(
+            username,
+            email,
+            password
+        )
 
         message_label.configure(
             text="Account created! You can now log in.",

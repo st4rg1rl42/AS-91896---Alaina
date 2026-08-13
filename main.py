@@ -1,3 +1,4 @@
+from accounts import logout_user
 import customtkinter as ctk
 import importlib
 import navbar
@@ -103,6 +104,8 @@ def navigate(page_name):
 
 def logout():
     """Return to the login page."""
+
+    logout_user()
 
     window.destroy()
 

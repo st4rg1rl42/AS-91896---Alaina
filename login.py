@@ -1,6 +1,6 @@
 import customtkinter as ctk
 from PIL import Image
-from accounts import check_login
+from accounts import check_login, set_current_user
 
 # -------------------- Colours --------------------
 
@@ -74,19 +74,26 @@ def login():
     password = password_entry.get()
 
     if not username or not password:
+
         message_label.configure(
             text="Please enter your username and password.",
             text_color=red
         )
 
     elif not check_login(username, password):
+
         message_label.configure(
             text="Account not found. Please sign up.",
             text_color=red
         )
 
     else:
+
+        # Remember who has logged in
+        set_current_user(username)
+
         window.destroy()
+
         import home
 
 # -------------------- Main Card --------------------

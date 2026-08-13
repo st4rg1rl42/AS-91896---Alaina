@@ -1,5 +1,13 @@
 import customtkinter as ctk
 
+from accounts import (
+    get_current_user,
+    load_posts,
+    create_post,
+    add_reply,
+    toggle_like
+)
+
 
 # -------------------- Colours --------------------
 
@@ -126,22 +134,80 @@ def create_page(parent):
 
     def make_post():
 
-        text = post_entry.get("1.0", "end").strip()
+        text = post_entry.get(
+            "1.0",
+            "end"
+        ).strip()
 
         if text == "":
             return
 
-        add_post(
-            "anonymous_student",
-            text,
-            "#F7F3FF"
-        )
+        # Save the post
+        successful = create_post(text)
 
-        post_entry.delete("1.0", "end")
+        if successful:
+
+            # Refresh the feed
+            refresh_feed()
+
+            post_entry.delete(
+                "1.0",
+                "end"
+            )
+
+    # -------------------- Refresh Feed --------------------
+
+    def refresh_feed():
+
+        # Remove existing posts
+        for widget in feed.winfo_children():
+            widget.destroy()
+
+        posts = load_posts()
+
+        if not posts:
+
+            empty_label = ctk.CTkLabel(
+                feed,
+                text="No discussions yet. Be the first to post!",
+                font=("Arial", 15),
+                text_color=dark_purple
+            )
+
+            empty_label.pack(
+                pady=30
+            )
+
+            return
+
+        # Display newest posts first
+        for post in reversed(posts):
+
+            add_post(
+                post
+            )
 
     # -------------------- Add Post --------------------
 
-    def add_post(username, text, colour):
+    def add_post(post_data):
+
+        post_id = post_data["id"]
+        username = post_data["username"]
+        text = post_data["text"]
+
+        # Pick a colour based on the post ID
+        colours = [
+            pink,
+            blue,
+            green,
+            yellow
+        ]
+
+        colour = colours[
+            (post_id - 1) % len(colours)
+        ]
+
+        # -------------------- Post Frame --------------------
 
         post = ctk.CTkFrame(
             feed,
@@ -153,6 +219,8 @@ def create_page(parent):
             fill="x",
             pady=7
         )
+
+        # -------------------- Username --------------------
 
         username_label = ctk.CTkLabel(
             post,
@@ -166,6 +234,8 @@ def create_page(parent):
             padx=20,
             pady=(15, 3)
         )
+
+        # -------------------- Post Text --------------------
 
         text_label = ctk.CTkLabel(
             post,
@@ -182,6 +252,8 @@ def create_page(parent):
             pady=(0, 12)
         )
 
+        # -------------------- Buttons --------------------
+
         buttons = ctk.CTkFrame(
             post,
             fg_color="transparent"
@@ -190,12 +262,26 @@ def create_page(parent):
         buttons.pack(
             anchor="w",
             padx=15,
-            pady=(0, 12)
+            pady=(0, 5)
         )
+
+        # -------------------- Like Button --------------------
+
+        current_username = get_current_user()
+
+        likes = post_data.get(
+            "likes",
+            []
+        )
+
+        if current_username in likes:
+            like_text = "♥ " + str(len(likes))
+        else:
+            like_text = "♡ " + str(len(likes))
 
         like_button = ctk.CTkButton(
             buttons,
-            text="♡ 0",
+            text=like_text,
             width=70,
             height=30,
             fg_color="transparent",
@@ -208,11 +294,17 @@ def create_page(parent):
             padx=5
         )
 
+        def like_post():
+
+            toggle_like(post_id)
+
+            refresh_feed()
+
         like_button.configure(
-            command=lambda: like(like_button)
+            command=like_post
         )
 
-        # -------------------- Reply --------------------
+        # -------------------- Reply Button --------------------
 
         reply_button = ctk.CTkButton(
             buttons,
@@ -229,10 +321,10 @@ def create_page(parent):
             padx=5
         )
 
+        # -------------------- Reply Box --------------------
 
         def show_reply_box():
 
-            # Prevent multiple reply boxes
             if hasattr(post, "reply_box"):
                 return
 
@@ -245,7 +337,7 @@ def create_page(parent):
             reply_box.pack(
                 fill="x",
                 padx=15,
-                pady=(0, 15)
+                pady=(0, 10)
             )
 
             post.reply_box = reply_box
@@ -274,11 +366,7 @@ def create_page(parent):
                 height=38,
                 corner_radius=10,
                 fg_color=purple,
-                hover_color="#57399A",
-                command=lambda: send_reply(
-                    reply_entry,
-                    reply_box
-                )
+                hover_color="#57399A"
             )
 
             send_button.pack(
@@ -287,76 +375,83 @@ def create_page(parent):
                 pady=10
             )
 
+            def send_reply():
+
+                reply = reply_entry.get().strip()
+
+                if reply == "":
+                    return
+
+                successful = add_reply(
+                    post_id,
+                    reply
+                )
+
+                if successful:
+                    refresh_feed()
+
+            send_button.configure(
+                command=send_reply
+            )
+
             reply_entry.focus()
 
+        reply_button.configure(
+            command=show_reply_box
+        )
 
-        def send_reply(entry, reply_box):
+        # -------------------- Replies --------------------
 
-            reply = entry.get().strip()
+        replies = post_data.get(
+            "replies",
+            []
+        )
 
-            if reply == "":
-                return
+        for reply in replies:
 
-            reply_label = ctk.CTkLabel(
+            reply_frame = ctk.CTkFrame(
                 post,
-                text="@anonymous_student  " + reply,
+                fg_color="#F7F3FF",
+                corner_radius=10
+            )
+
+            reply_frame.pack(
+                fill="x",
+                padx=20,
+                pady=(3, 5)
+            )
+
+            reply_username = ctk.CTkLabel(
+                reply_frame,
+                text="@" + reply["username"],
+                font=("Arial", 12, "bold"),
+                text_color=dark_purple
+            )
+
+            reply_username.pack(
+                anchor="w",
+                padx=12,
+                pady=(8, 0)
+            )
+
+            reply_text = ctk.CTkLabel(
+                reply_frame,
+                text=reply["text"],
                 font=("Arial", 13),
                 text_color=dark_purple,
                 wraplength=600,
                 justify="left"
             )
 
-            reply_label.pack(
+            reply_text.pack(
                 anchor="w",
-                padx=25,
-                pady=(0, 10)
+                padx=12,
+                pady=(2, 8)
             )
 
-            reply_box.destroy()
+    # -------------------- Load Saved Posts --------------------
 
-            if hasattr(post, "reply_box"):
-                del post.reply_box
-
-
-        reply_button.configure(
-            command=show_reply_box
-        )
-
-    # -------------------- Like --------------------
-
-    def like(button):
-
-        if button.cget("text") == "♡ 0":
-            button.configure(text="♥ 1")
-        else:
-            button.configure(text="♡ 0")
-
-    # -------------------- Example Posts --------------------
-
-    add_post(
-        " bear123",
-        "Im hope this website is an excellence",
-        pink
-    )
-
-    add_post(
-        "foxy123",
-        "The internal is due tommorow, am i cooked",
-        blue
-    )
-
-    add_post(
-        "BOB",
-        "I love digital technology<3",
-        green
-    )
-
-    add_post(
-        "anonymous_student",
-        "What are everyone's favourite ways to actually relax after school?",
-        yellow
-    )
-
+    refresh_feed()
 
     # -------------------- Show Page --------------------
 
