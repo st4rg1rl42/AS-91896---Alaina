@@ -5,7 +5,8 @@
         "text": "hihihi",
         "likes": [
             "hey",
-            "he"
+            "he",
+            "Alaina"
         ],
         "replies": [
             {
@@ -15,6 +16,108 @@
             {
                 "username": "he",
                 "text": "hyuh"
+            },
+            {
+                "username": "Alaina",
+                "text": "hello"
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "username": "Alaina",
+        "text": "Is the internal going well?",
+        "likes": [],
+        "replies": [
+            {
+                "username": "Alaina",
+                "text": "yes"
+            }
+        ],
+        "subject": "Digital Tech"
+    },
+    {
+        "id": 4,
+        "username": "Alaina",
+        "text": "I hope I get excellence",
+        "likes": [],
+        "replies": []
+    },
+    {
+        "id": 5,
+        "username": "Alaina",
+        "text": "is this excellence worthy",
+        "likes": [],
+        "replies": []
+    },
+    {
+        "id": 6,
+        "username": "Alaina",
+        "text": "hello",
+        "likes": [],
+        "replies": []
+    },
+    {
+        "id": 7,
+        "username": "Alaina",
+        "text": "heloo",
+        "likes": [],
+        "replies": []
+    },
+    {
+        "id": 8,
+        "username": "Alaina",
+        "text": "hello",
+        "likes": [],
+        "replies": []
+    },
+    {
+        "id": 9,
+        "username": "Alaina",
+        "text": "digitech",
+        "likes": [],
+        "replies": []
+    },
+    {
+        "id": 10,
+        "username": "Alaina",
+        "text": "math",
+        "likes": [],
+        "replies": []
+    },
+    {
+        "id": 11,
+        "username": "Alaina",
+        "text": "Do you think this is excellence worthy",
+        "subject": "Digital Tech",
+        "likes": [],
+        "replies": [
+            {
+                "username": "Alaina",
+                "text": "yesyesyesyes very much excellence"
+            }
+        ]
+    },
+    {
+        "id": 12,
+        "username": "Alaina",
+        "text": "hello",
+        "subject": "Digital Tech",
+        "likes": [],
+        "replies": []
+    },
+    {
+        "id": 13,
+        "username": "Alaina",
+        "text": "hihih",
+        "subject": null,
+        "likes": [
+            "Alaina"
+        ],
+        "replies": [
+            {
+                "username": "Alaina",
+                "text": "yup"
             }
         ]
     }

@@ -6,5 +6,13 @@
     "hey": {
         "email": "si@gmail.com",
         "password": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"
+    },
+    "Alaina": {
+        "email": "alaina@gmail.com",
+        "password": "d99f37bf96ae1391598fd2adb3d5bf6483724124c85a7d88b0da7f64eb796372"
+    },
+    "alaina": {
+        "email": "alaina@gmail.com",
+        "password": "b440f5af5438734ae19d9d2c5975248343de78181ca11eb90743b8b42c52ee5e"
     }
 }

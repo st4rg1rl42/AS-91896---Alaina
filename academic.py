@@ -1,4 +1,12 @@
+"""
+Author: Laaibah Ghelani
+Date: 14th August, 2026
+Purpose: Academic Help page for Alaina.
+This file sets up the academic help page, allowing users to ask questions and get help with their subjects.
+"""
+
 import customtkinter as ctk
+
 from accounts import (
     get_current_user,
     load_posts,
@@ -104,7 +112,7 @@ def create_page(parent):
             hover_colours = {
                 pink: "#EAC5DA",
                 blue: "#C2D8EC",
-                green: "#C9E5C2",
+                green: "#C9DEC5",
                 yellow: "#EBDDBB"
             }
 
@@ -113,6 +121,8 @@ def create_page(parent):
                 "#C8B5E8"
             )
 
+
+            # -------------------- Tile --------------------
 
             tile = ctk.CTkFrame(
                 parent,
@@ -455,7 +465,7 @@ def create_page(parent):
 
         post_button = ctk.CTkButton(
             question_box,
-            text="Post question ",
+            text="Post question",
             fg_color=purple,
             hover_color="#57399A",
             corner_radius=10
@@ -496,13 +506,17 @@ def create_page(parent):
                 "end"
             ).strip()
 
+            # Don't allow empty questions
             if text == "":
                 return
 
-            successful = create_academic_post(
+
+            # Save question WITH subject
+            successful = create_post(
                 text,
                 subject
             )
+
 
             if successful:
 
@@ -528,13 +542,20 @@ def create_page(parent):
             for widget in feed.winfo_children():
                 widget.destroy()
 
-            all_posts = load_academic_posts()
 
+            # Load all posts
+            all_posts = load_posts()
+
+
+            # Only show posts belonging to this subject
             posts = [
                 post
                 for post in all_posts
                 if post.get("subject") == subject
             ]
+
+
+            # -------------------- No Questions --------------------
 
             if not posts:
 
@@ -552,7 +573,8 @@ def create_page(parent):
                 return
 
 
-            # Newest first
+            # -------------------- Newest First --------------------
+
             for post in reversed(posts):
 
                 add_question(
@@ -758,13 +780,16 @@ def create_page(parent):
 
                     answer = answer_entry.get().strip()
 
+
                     if answer == "":
                         return
 
-                    successful = add_academic_reply(
+
+                    successful = add_reply(
                         post_id,
                         answer
                     )
+
 
                     if successful:
 
@@ -807,9 +832,10 @@ def create_page(parent):
 
                 def delete_question():
 
-                    successful = delete_academic_post(
+                    successful = delete_post(
                         post_id
                     )
+
 
                     if successful:
 
@@ -829,6 +855,7 @@ def create_page(parent):
                 "replies",
                 []
             )
+
 
             if replies:
 

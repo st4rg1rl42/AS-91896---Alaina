@@ -1,3 +1,10 @@
+"""
+Author: Laaibah Ghelani
+Date: 14th August, 2026
+Purpose: Navigation bar for Alaina.
+This file sets up the navigation bar that appears at the bottom of the main window.
+"""
+
 import customtkinter as ctk
 
 

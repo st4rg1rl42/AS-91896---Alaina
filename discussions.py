@@ -1,3 +1,9 @@
+"""
+Author: Laaibah Ghelani
+Date: 14th August, 2026
+Purpose: Discussion forum page for Alaina.
+"""
+
 import customtkinter as ctk
 from accounts import (
     get_current_user,
@@ -35,7 +41,7 @@ def create_page(parent):
 
     title = ctk.CTkLabel(
         page,
-        text="Anonymous Discussions",
+        text="Discussions: The world awaits your thoughts!",
         font=("Arial", 28, "bold"),
         text_color=dark_purple
     )
@@ -48,7 +54,7 @@ def create_page(parent):
 
     subtitle = ctk.CTkLabel(
         page,
-        text="A place to share, ask questions and talk anonymously.",
+        text="A place to share, ask questions and talk without anyone ever know who you are. The possibilities are endless",
         font=("Arial", 14),
         text_color=dark_purple
     )
@@ -103,7 +109,7 @@ def create_page(parent):
 
     post_button = ctk.CTkButton(
         post_box,
-        text="Post anonymously",
+        text="Post",
         fg_color=purple,
         hover_color="#57399A",
         corner_radius=10,
@@ -344,7 +350,7 @@ def create_page(parent):
 
             reply_entry = ctk.CTkEntry(
                 reply_box,
-                placeholder_text="Write a reply anonymously...",
+                placeholder_text="Write a reply ...",
                 height=38,
                 corner_radius=10,
                 fg_color="white",
@@ -400,9 +406,6 @@ def create_page(parent):
             command=show_reply_box
         )
 
-        reply_button.configure(
-            command=show_reply_box
-        )
 
         # -------------------- Delete Button --------------------
 

@@ -1,17 +1,26 @@
+"""
+Author: Laaibah Ghelani
+Date: 14th August, 2026
+Purpose: Login page for Alaina.
+This file sets up the login window, handles user input, and checks login credentials.
+"""
+
 import customtkinter as ctk
 from PIL import Image
 from accounts import check_login, set_current_user
 
+
 # -------------------- Colours --------------------
 
-purple = "#7C5139"
-light_purple = "#B98C70"
-bg = "#F9EBDD"
-dark_purple = "#E4C3A9"
-fg = "#FFFDF9"
-input_bg = "#FFF9F8"
+purple = "#6C4AB6"
+light_purple = "#9D8DF1"
+bg = "#D6C3FC"
+dark_purple = "#33244A"
+fg = "#EAE0FD"
+input_bg = "#FBF9FF"
 border_purple = "#B9A8E8"
 red = "#D9534F"
+
 
 # -------------------- Window Setup --------------------
 
@@ -46,11 +55,14 @@ eye_icon = ctk.CTkImage(
     size=(19, 19)
 )
 
+
 # -------------------- Functions --------------------
 
 def open_signup():
     """Open the sign-up page."""
+
     window.destroy()
+
     import signup
 
 
@@ -58,13 +70,26 @@ def toggle_password():
     """Show or hide the password entered by the user."""
 
     if password_entry.cget("show") == "*":
+
         # Show password
-        password_entry.configure(show="")
-        eye_off_button.configure(image=eye_icon)
+        password_entry.configure(
+            show=""
+        )
+
+        eye_off_button.configure(
+            image=eye_icon
+        )
+
     else:
+
         # Hide password
-        password_entry.configure(show="*")
-        eye_off_button.configure(image=eye_off_icon)
+        password_entry.configure(
+            show="*"
+        )
+
+        eye_off_button.configure(
+            image=eye_off_icon
+        )
 
 
 def login():
@@ -80,7 +105,10 @@ def login():
             text_color=red
         )
 
-    elif not check_login(username, password):
+    elif not check_login(
+        username,
+        password
+    ):
 
         message_label.configure(
             text="Account not found. Please sign up.",
@@ -90,11 +118,14 @@ def login():
     else:
 
         # Remember who has logged in
-        set_current_user(username)
+        set_current_user(
+            username
+        )
 
         window.destroy()
 
         import main
+
 
 # -------------------- Main Card --------------------
 
@@ -116,6 +147,7 @@ login_card.place(
 
 login_card.pack_propagate(False)
 
+
 # -------------------- Title --------------------
 
 title_label = ctk.CTkLabel(
@@ -125,7 +157,10 @@ title_label = ctk.CTkLabel(
     text_color=purple
 )
 
-title_label.pack(pady=(38, 0))
+title_label.pack(
+    pady=(38, 0)
+)
+
 
 # -------------------- Subtitle --------------------
 
@@ -136,7 +171,10 @@ subtitle_label = ctk.CTkLabel(
     text_color=dark_purple
 )
 
-subtitle_label.pack(pady=(0, 25))
+subtitle_label.pack(
+    pady=(0, 25)
+)
+
 
 # -------------------- Username --------------------
 
@@ -150,8 +188,12 @@ username_frame = ctk.CTkFrame(
     border_color=border_purple
 )
 
-username_frame.pack(pady=7)
+username_frame.pack(
+    pady=7
+)
+
 username_frame.pack_propagate(False)
+
 
 username_icon = ctk.CTkLabel(
     username_frame,
@@ -165,6 +207,7 @@ username_icon.pack(
     padx=(16, 7)
 )
 
+
 username_entry = ctk.CTkEntry(
     username_frame,
     width=285,
@@ -177,7 +220,10 @@ username_entry = ctk.CTkEntry(
     font=("Segoe UI", 13)
 )
 
-username_entry.pack(side="left")
+username_entry.pack(
+    side="left"
+)
+
 
 # -------------------- Password --------------------
 
@@ -191,8 +237,12 @@ password_frame = ctk.CTkFrame(
     border_color=border_purple
 )
 
-password_frame.pack(pady=7)
+password_frame.pack(
+    pady=7
+)
+
 password_frame.pack_propagate(False)
+
 
 password_icon = ctk.CTkLabel(
     password_frame,
@@ -205,6 +255,7 @@ password_icon.pack(
     side="left",
     padx=(16, 7)
 )
+
 
 password_entry = ctk.CTkEntry(
     password_frame,
@@ -219,7 +270,10 @@ password_entry = ctk.CTkEntry(
     font=("Segoe UI", 13)
 )
 
-password_entry.pack(side="left")
+password_entry.pack(
+    side="left"
+)
+
 
 # -------------------- Eye Button --------------------
 
@@ -239,6 +293,7 @@ eye_off_button.pack(
     padx=10
 )
 
+
 # -------------------- Message --------------------
 
 message_label = ctk.CTkLabel(
@@ -248,7 +303,10 @@ message_label = ctk.CTkLabel(
     text_color=red
 )
 
-message_label.pack(pady=(12, 2))
+message_label.pack(
+    pady=(12, 2)
+)
+
 
 # -------------------- Login Button --------------------
 
@@ -257,7 +315,7 @@ login_button = ctk.CTkButton(
     text="Login",
     width=330,
     height=48,
-    corner_radius=10,  # Makes it more rectangular
+    corner_radius=10,
     fg_color=purple,
     hover_color=light_purple,
     text_color=fg,
@@ -265,7 +323,10 @@ login_button = ctk.CTkButton(
     command=login
 )
 
-login_button.pack(pady=8)
+login_button.pack(
+    pady=8
+)
+
 
 # -------------------- Sign Up Link --------------------
 
@@ -274,7 +335,10 @@ signup_frame = ctk.CTkFrame(
     fg_color="transparent"
 )
 
-signup_frame.pack(pady=(12, 0))
+signup_frame.pack(
+    pady=(12, 0)
+)
+
 
 signup_text = ctk.CTkLabel(
     signup_frame,
@@ -283,7 +347,10 @@ signup_text = ctk.CTkLabel(
     text_color=dark_purple
 )
 
-signup_text.pack(side="left")
+signup_text.pack(
+    side="left"
+)
+
 
 signup_link = ctk.CTkLabel(
     signup_frame,
@@ -293,27 +360,42 @@ signup_link = ctk.CTkLabel(
     cursor="hand2"
 )
 
-signup_link.pack(side="left")
+signup_link.pack(
+    side="left"
+)
 
 
 def signup_hover(event):
+    """Underline the sign-up link when hovered over."""
+
     signup_link.configure(
         font=("Segoe UI", 14, "bold", "underline")
     )
 
 
 def signup_leave(event):
+    """Remove the underline from the sign-up link when not hovered over."""
+
     signup_link.configure(
         font=("Segoe UI", 14, "bold")
     )
 
 
-signup_link.bind("<Enter>", signup_hover)
-signup_link.bind("<Leave>", signup_leave)
+signup_link.bind(
+    "<Enter>",
+    signup_hover
+)
+
+signup_link.bind(
+    "<Leave>",
+    signup_leave
+)
+
 signup_link.bind(
     "<Button-1>",
     lambda event: open_signup()
 )
+
 
 # -------------------- Start Program --------------------
 

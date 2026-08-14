@@ -1,7 +1,14 @@
-import customtkinter as ctk
-import subprocess
-import sys
+"""
+Author: Laaibah Ghelani
+Date: 14th August, 2026
+Purpose: Main file for Alaina. 
+This file sets up the main window, navigation bar, and handles page navigation.
+"""
 
+
+
+
+import customtkinter as ctk
 import navbar
 import home
 import discussions
@@ -85,9 +92,7 @@ def logout():
 
     window.destroy()
 
-    subprocess.Popen(
-        [sys.executable, "login.py"]
-    )
+    import login
 
 
 # -------------------- Navigation Bar --------------------
