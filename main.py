@@ -1,5 +1,4 @@
 import customtkinter as ctk
-import importlib
 import subprocess
 import sys
 
@@ -7,8 +6,6 @@ import navbar
 import home
 import discussions
 import academic
-import advice
-import support
 
 from accounts import logout_user
 
@@ -31,19 +28,6 @@ window.minsize(700, 500)
 
 window.configure(
     fg_color=bg
-)
-
-
-# -------------------- Page Container --------------------
-
-page_container = ctk.CTkFrame(
-    window,
-    fg_color=bg
-)
-
-page_container.pack(
-    fill="both",
-    expand=True
 )
 
 
@@ -71,27 +55,15 @@ def navigate(page_name):
             navigate
         )
 
-    elif page_name == "Anonymous Discussions":
+    elif page_name == "Discussions & Advice":
 
         current_page = discussions.create_page(
             page_container
         )
 
-    elif page_name == "Academic Help":
+    elif page_name == "Study":
 
         current_page = academic.create_page(
-            page_container
-        )
-
-    elif page_name == "Life & Social Advice":
-
-        current_page = advice.create_page(
-            page_container
-        )
-
-    elif page_name == "Support & Guidance":
-
-        current_page = support.create_page(
             page_container
         )
 
@@ -117,12 +89,26 @@ def logout():
         [sys.executable, "login.py"]
     )
 
+
 # -------------------- Navigation Bar --------------------
 
 navbar.create_navbar(
     window,
     navigate,
     logout
+)
+
+
+# -------------------- Page Container --------------------
+
+page_container = ctk.CTkFrame(
+    window,
+    fg_color=bg
+)
+
+page_container.pack(
+    fill="both",
+    expand=True
 )
 
 

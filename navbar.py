@@ -12,11 +12,11 @@ dark_purple = "#33244A"
 home_colour = "#F3D6E8"
 home_hover = "#EAC5DA"
 
-profile_colour = "#D6E5F5"
-profile_hover = "#C4D9EC"
+advice_colour = "#D6E5F5"
+advice_hover = "#C4D9EC"
 
-settings_colour = "#DCEBD9"
-settings_hover = "#C9DEC5"
+study_colour = "#DDEFD8"
+study_hover = "#C9DEC5"
 
 logout_colour = purple
 logout_hover = light_purple
@@ -31,9 +31,6 @@ logo_font = ("Segoe UI", 28, "bold")
 # -------------------- Navigation Bar --------------------
 
 def create_navbar(window, navigate, logout, show_home=True):
-    """
-    Creates the navigation bar at the top of the window.
-    """
 
     top_bar = ctk.CTkFrame(
         window,
@@ -42,7 +39,9 @@ def create_navbar(window, navigate, logout, show_home=True):
         fg_color=fg
     )
 
+    # Keep navbar fixed at the bottom
     top_bar.pack(
+        side="bottom",
         fill="x",
         padx=0,
         pady=0
@@ -50,7 +49,9 @@ def create_navbar(window, navigate, logout, show_home=True):
 
     top_bar.pack_propagate(False)
 
-    # -------------------- Logo --------------------
+    # ==================================================
+    # LOGO
+    # ==================================================
 
     logo_label = ctk.CTkLabel(
         top_bar,
@@ -64,86 +65,107 @@ def create_navbar(window, navigate, logout, show_home=True):
         padx=35
     )
 
+    # ==================================================
+    # NAVIGATION BUTTONS
+    # ==================================================
+
+    nav_frame = ctk.CTkFrame(
+        top_bar,
+        fg_color="transparent"
+    )
+
+    nav_frame.pack(
+        side="right",
+        padx=20,
+        pady=10
+    )
+
     # -------------------- Home --------------------
 
     if show_home:
 
         home_button = ctk.CTkButton(
-            top_bar,
+            nav_frame,
             text="Home",
-            width=80,
+            width=85,
             height=38,
             corner_radius=10,
             fg_color=home_colour,
             hover_color=home_hover,
             text_color=dark_purple,
             font=nav_font,
+            cursor="hand2",
             command=lambda: navigate("Home")
         )
 
         home_button.pack(
-            side="right",
+            side="left",
             padx=5
         )
 
-    # -------------------- Profile --------------------
+    # -------------------- Advice --------------------
+    # Opens discussions.py
 
-    profile_button = ctk.CTkButton(
-        top_bar,
-        text="Profile",
-        width=80,
+    advice_button = ctk.CTkButton(
+        nav_frame,
+        text="Advice",
+        width=85,
         height=38,
         corner_radius=10,
-        fg_color=profile_colour,
-        hover_color=profile_hover,
+        fg_color=advice_colour,
+        hover_color=advice_hover,
         text_color=dark_purple,
         font=nav_font,
-        command=lambda: navigate("Profile")
+        cursor="hand2",
+        command=lambda: navigate("Discussions & Advice")
     )
 
-    profile_button.pack(
-        side="right",
+    advice_button.pack(
+        side="left",
         padx=5
     )
 
-    # -------------------- Settings --------------------
+    # -------------------- Study --------------------
+    # Opens academic.py
 
-    settings_button = ctk.CTkButton(
-        top_bar,
-        text="Settings",
-        width=80,
+    study_button = ctk.CTkButton(
+        nav_frame,
+        text="Study",
+        width=85,
         height=38,
         corner_radius=10,
-        fg_color=settings_colour,
-        hover_color=settings_hover,
+        fg_color=study_colour,
+        hover_color=study_hover,
         text_color=dark_purple,
         font=nav_font,
-        command=lambda: navigate("Settings")
+        cursor="hand2",
+        command=lambda: navigate("Study")
     )
 
-    settings_button.pack(
-        side="right",
+    study_button.pack(
+        side="left",
         padx=5
     )
 
     # -------------------- Logout --------------------
 
     logout_button = ctk.CTkButton(
-        top_bar,
+        nav_frame,
         text="Log out",
-        width=85,
+        width=90,
         height=38,
         corner_radius=10,
         fg_color=logout_colour,
         hover_color=logout_hover,
         text_color=fg,
         font=nav_font,
+        cursor="hand2",
         command=logout
     )
 
     logout_button.pack(
-        side="right",
-        padx=(5, 20)
+        side="left",
+        padx=5
     )
 
     return top_bar
